@@ -1,0 +1,1 @@
+</main><footer class="footer"><div class="brand"><span class="brand-mark">J</span> Jejak<span>Gear</span></div><p>Teman perjalanan untuk setiap jejak petualangan.</p><small>© <?= date('Y') ?> JejakGear • Aplikasi proyek e-commerce</small></footer></body></html>

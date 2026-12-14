@@ -1,0 +1,6 @@
+<?php
+require 'config.php';require_login();
+$s=$pdo->prepare("SELECT * FROM orders WHERE user_id=? ORDER BY created_at DESC");$s->execute([user_id()]);$orders=$s->fetchAll();
+$pageTitle='Riwayat transaksi';require 'partials/header.php';?>
+<section class="section narrow"><span class="eyebrow">CATATAN PERJALANAN</span><h1>Riwayat transaksi</h1><?php if(!$orders): ?><div class="empty">Belum ada transaksi. <a href="index.php">Mulai belanja</a>.</div><?php else: ?><div class="order-list"><?php foreach($orders as $o): ?><article class="order-card"><div class="order-top"><div><small>KODE PESANAN</small><b><?= e($o['order_code']) ?></b></div><span class="status"><?= e($o['status']) ?></span></div><div class="summary-line"><span><?= date('d/m/Y H:i',strtotime($o['created_at'])) ?> · <?= e($o['payment_method']) ?></span><b><?= rupiah($o['total']) ?></b></div><p class="muted"><?= e($o['shipping_address']) ?></p><?php $d=$pdo->prepare("SELECT * FROM order_items WHERE order_id=?");$d->execute([$o['id']]);foreach($d as $item): ?><div class="summary-line item-line"><span><?= e($item['product_name']) ?> × <?= (int)$item['quantity'] ?></span><span><?= rupiah($item['subtotal']) ?></span></div><?php endforeach; ?></article><?php endforeach; ?></div><?php endif; ?></section>
+<?php require 'partials/footer.php';?>
